@@ -1,6 +1,6 @@
 {
   "name": "cf-studio",
-  "version": "0.14.5",
+  "version": "0.14.6",
   "type": "module",
   "scripts": {
     "postinstall": "node tools/fetch-grammars.mjs",

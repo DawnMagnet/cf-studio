@@ -10,10 +10,14 @@ export interface Settings {
   pretranslate: boolean;
   autoTranslate: boolean;
   targetLang: string;
-  provider: 'deepl' | 'microsoft' | 'google' | 'openai';
+  provider: 'deepl' | 'deeplx' | 'microsoft' | 'google' | 'openai';
   /** Set once the default became Microsoft: from then on a saved 'deepl' is a choice. */
   providerDefault: number;
   deeplKey: string;
+  /** A DeepLX server the user runs. */
+  deeplxUrl: string;
+  /** A token (sent as Bearer) or a whole "Header: value"; empty for a server without one. */
+  deeplxAuth: string;
   openaiBase: string;
   openaiKey: string;
   openaiModel: string;
@@ -43,6 +47,8 @@ export const DEFAULTS: Settings = {
   provider: 'microsoft',
   providerDefault: 2,
   deeplKey: '',
+  deeplxUrl: '',
+  deeplxAuth: '',
   openaiBase: 'https://api.openai.com/v1',
   openaiKey: '',
   openaiModel: '',

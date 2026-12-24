@@ -49,6 +49,26 @@ try {
   assert.equal(init.headers.Authorization, 'DeepL-Auth-Key k:fx');
   assert.equal(JSON.parse(init.body).text[0], 'If <x>1</x> &lt; <x>2</x> &amp; "n" &gt; 0');
 
+  // DeepLX: the server's address, its optional auth, and one request for several paragraphs.
+  const seen = [];
+  globalThis.fakeHttp = async (url, init) => {
+    seen.push({ url, init });
+    return { ok: true, status: 200, json: async () => ({ code: 200, data: JSON.parse(init.body).text.split('\n').map((l) => 'x:' + l).join('\n') }) };
+  };
+  store.settings = { provider: 'deeplx', targetLang: 'zh-Hans', deeplxUrl: 'https://deeplx.example' };
+  assert.deepEqual((await ask(['one {{1}}', 'two'])).texts, ['x:one {{1}}', 'x:two']);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, 'https://deeplx.example/translate');
+  assert.equal(seen[0].init.headers.Authorization, undefined);
+  assert.equal(JSON.parse(seen[0].init.body).target_lang, 'ZH');
+  for (const [auth, name, value] of [['abc', 'Authorization', 'Bearer abc'], ['X-Token: abc', 'X-Token', 'abc']]) {
+    store.settings = { provider: 'deeplx', targetLang: 'de', deeplxUrl: 'https://deeplx.example/v1/translate', deeplxAuth: auth };
+    await ask(['auth ' + auth]);
+    assert.equal(seen.at(-1).url, 'https://deeplx.example/v1/translate');
+    assert.equal(seen.at(-1).init.headers[name], value);
+  }
+  store.settings = { provider: 'deepl', targetLang: 'zh-Hans', deeplKey: 'k:fx' };
+
   globalThis.fakeHttp = async () => ({ ok: false, status: 456, json: async () => ({}) });
   assert.match((await ask(['new'])).error, /额度|quota/);
   console.log('deepl checks passed');

@@ -102,7 +102,37 @@ async function deepl(texts: string[], s: Settings): Promise<string[]> {
   return data.translations.map((d: any) => unescape(d.text.replace(/<x>(\d+)<\/x>/g, '{{$1}}')));
 }
 
+function authHeader(auth: string): Record<string, string> {
+  const named = /^([\w-]+):\s*(.+)$/.exec(auth);
+  if (named) return { [named[1]]: named[2] };
+  return auth ? { Authorization: /\s/.test(auth) ? auth : `Bearer ${auth}` } : {};
+}
+
+async function deeplx(texts: string[], s: Settings): Promise<string[]> {
+  if (!s.deeplxUrl) throw new Error(t('请先在设置中填写 DeepLX 地址'));
+  const url = new URL(s.deeplxUrl);
+  if (url.pathname === '/') url.pathname = '/translate';
+  const targets: Record<string, string> = { 'zh-Hans': 'ZH', 'zh-Hant': 'ZH-HANT', pt: 'PT-BR' };
+  const one = async (text: string): Promise<string> => {
+    const res = await http(url.href, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authHeader(s.deeplxAuth) },
+      body: JSON.stringify({ text, source_lang: 'auto', target_lang: targets[s.targetLang] ?? s.targetLang.toUpperCase() }),
+    });
+    const data = res.ok ? await res.json() : undefined;
+    if (typeof data?.data !== 'string' || !data.data) throw new Error(t('DeepLX 返回 HTTP {0}', data?.code ?? res.status));
+    return data.data;
+  };
+  // One request for the lot, a paragraph per line: fewer requests, fewer refusals.
+  const lines = (await one(texts.join('\n'))).split('\n').map((l) => l.trim()).filter(Boolean);
+  if (lines.length === texts.length) return lines;
+  const out: string[] = [];
+  for (const text of texts) out.push(await one(text));
+  return out;
+}
+
 const PROVIDERS = {
+  deeplx: { run: deeplx, items: 50, chars: 2000 },
   // Splits and queues its visits itself.
   deeplweb: { run: (texts: string[], s: Settings) => deeplWeb!(texts, s.targetLang), items: 1000, chars: 1_000_000 },
   deepl: { run: deepl, items: 50, chars: 20000 },

@@ -8,6 +8,7 @@ export function initOptions(root: Document | ShadowRoot) {
   const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')];
   const openaiBox = root.querySelector<HTMLElement>('[data-openai]')!;
   const deeplBox = root.querySelector<HTMLElement>('[data-deepl]')!;
+  const deeplxBox = root.querySelector<HTMLElement>('[data-deeplx]')!;
 
   // Language names are shown as their own speakers write them.
   for (const name of ['uiLang', 'targetLang']) {
@@ -47,13 +48,14 @@ export function initOptions(root: Document | ShadowRoot) {
     }
     openaiBox.hidden = s.provider !== 'openai';
     deeplBox.hidden = s.provider !== 'deepl';
+    deeplxBox.hidden = s.provider !== 'deeplx';
   });
 
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('change', async (e) => {
     const f = e.target as HTMLInputElement;
     const value = f.type === 'checkbox' ? f.checked : f.type === 'number' ? Math.round(Math.min(+(f as HTMLInputElement).max, Math.max(+(f as HTMLInputElement).min, +f.value || +(f as HTMLInputElement).min))) : f.value.trim();
-    if (f.name === 'openaiBase') {
+    if (f.name === 'openaiBase' || (f.name === 'deeplxUrl' && value)) {
       // A custom endpoint needs its host permission, granted here by the user's gesture.
       try {
         const url = new URL(f.value);
@@ -79,6 +81,7 @@ export function initOptions(root: Document | ShadowRoot) {
     }
     openaiBox.hidden = next.provider !== 'openai';
     deeplBox.hidden = next.provider !== 'deepl';
+    deeplxBox.hidden = next.provider !== 'deeplx';
     status.textContent = t('已保存，刷新 Codeforces 页面后生效');
   });
 }

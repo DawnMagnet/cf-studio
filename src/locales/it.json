@@ -205,7 +205,13 @@
     "题目类型": "Tipo di problema",
     "复制题面 MD": "Copia testo MD",
     "复制译文 MD": "Copia traduzione MD",
-    "复制失败：{0}": "Copia non riuscita: {0}"
+    "复制失败：{0}": "Copia non riuscita: {0}",
+    "DeepLX（自建）": "DeepLX (self-hosted)",
+    "服务地址": "Indirizzo del server",
+    "鉴权（可选）": "Autenticazione (facoltativa)",
+    "填令牌（按 Bearer 发送），或“请求头名: 值”；服务没有鉴权就留空。只保存在本机。": "Un token (inviato come Bearer) o \"Nome-Header: valore\"; lascia vuoto se il server non la richiede. Salvato solo su questo computer.",
+    "请先在设置中填写 DeepLX 地址": "Inserisci prima l’indirizzo DeepLX nelle impostazioni",
+    "DeepLX 返回 HTTP {0}": "DeepLX ha risposto HTTP {0}"
   },
   "site": {
     "Home": "Home",

@@ -14,7 +14,7 @@ const treeSitterVersion = JSON.parse(await readFile('node_modules/web-tree-sitte
 const banner = `// ==UserScript==
 // @name         CF Studio — Codeforces enhanced
 // @namespace    cf-studio
-// @version      0.14.5
+// @version      0.14.6
 // @author       DawnMagnet
 // @license      MIT
 // @homepageURL  https://github.com/DawnMagnet/cf-studio

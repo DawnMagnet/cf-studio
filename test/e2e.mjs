@@ -120,7 +120,8 @@ try {
   await page.keyboard.type('void f() {');
   await page.keyboard.press('Enter');
   await page.keyboard.type('int x = 1;');
-  assert.ok(await ws.locator('.cfs-editor:not(.cfs-template-code) .cm-line', { hasText: /^    int x = 1;$/ }).count(), 'auto indent');
+  // The default C++ template is indented by two, and typing follows it.
+  assert.ok((await ws.locator('.cfs-editor:not(.cfs-template-code) .cm-line').allTextContents()).includes('  int x = 1;'), 'auto indent');
   assert.ok(await ws.locator('.cm-line span').count() > 10, 'syntax highlighted');
   assert.ok(await ws.locator('.cm-foldGutter span[title="Fold line"]').count() > 0, 'foldable');
   await ws.getByRole('button', { name: /运行样例/ }).click();

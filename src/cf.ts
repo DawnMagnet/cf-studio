@@ -123,8 +123,8 @@ export async function preload(refs: ProblemRef[], each: (ref: ProblemRef, p: Pro
 }
 
 export async function contestProblems(ref: ProblemRef): Promise<ProblemEntry[]> {
-  if (ref.base === '/problemset') return [];
-  const { doc } = await getDocument(ref.base);
+  // A problemset address has no contest page of its own; its siblings are listed on the contest's.
+  const { doc } = await getDocument(ref.base === '/problemset' ? `/contest/${ref.contestId}` : ref.base);
   return [...doc.querySelectorAll('table.problems tr')].flatMap((tr) => {
     const link = tr.querySelector('td.id a');
     if (!link) return [];

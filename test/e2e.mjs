@@ -71,6 +71,8 @@ try {
     if (pathname === '/contest/4/problem/A') return html(problemA);
     if (pathname === '/contest/4/problem/B') return html(problemB);
     if (pathname === '/contest/4') return html(contest);
+    if (pathname === '/problemset/problem/4/A') return html(problemA);
+    if (pathname === '/problemset/problem/4/B') return html(problemB);
     // Playwright cannot intercept a redirect, so the mock form posts straight to /my.
     if (pathname === '/contest/4/my' && req.method() === 'POST') {
       const body = req.postData();
@@ -362,6 +364,16 @@ try {
   await page.keyboard.press('Control+k');
   await page.locator('#cfs-palette input').fill('4a');
   await page.screenshot({ path: join(shots, '4-palette.png') });
+
+  // Opened from the problemset, the editor still lists the contest's other problems.
+  await page.goto('https://codeforces.com/problemset/problem/4/A', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /打开编辑器/ }).click();
+  await ws.locator('.cfs-tab', { hasText: /^B$/ }).click();
+  await ws.getByText('B. Before an Exam').waitFor();
+  assert.equal(new URL(page.url()).pathname, '/problemset/problem/4/B');
+  await ws.getByRole('button', { name: /返回/ }).click();
+  await page.locator('.cfs-problem-actions').waitFor();
+  await page.keyboard.press('Control+k');
 
   if (userscript) {
     await page.locator('#cfs-palette input').fill('设置');

@@ -13,8 +13,8 @@ import zhHans from './locales/zh-Hans.json';
 import zhHant from './locales/zh-Hant.json';
 
 export const LANGS = {
-  'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', en: 'English', ja: '日本語', ko: '한국어', ru: 'Русский',
-  de: 'Deutsch', es: 'Español', fr: 'Français', pt: 'Português', it: 'Italiano', hi: 'हिन्दी',
+  en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français', hi: 'हिन्दी', it: 'Italiano',
+  ja: '日本語', ko: '한국어', pt: 'Português', ru: 'Русский', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文',
 } as const;
 export type Lang = keyof typeof LANGS;
 

@@ -9,10 +9,9 @@ const modesVersion = JSON.parse(await readFile('node_modules/@codemirror/legacy-
 const treeSitterVersion = JSON.parse(await readFile('node_modules/web-tree-sitter/package.json', 'utf8')).version;
 
 const banner = `// ==UserScript==
-// @name         CF Studio — Codeforces 增强
-// @name:en      CF Studio — Codeforces enhanced
+// @name         CF Studio — Codeforces enhanced
 // @namespace    cf-studio
-// @version      0.13.0
+// @version      0.13.1
 // @author       DawnMagnet
 // @license      MIT
 // @homepageURL  https://github.com/DawnMagnet/cf-studio
@@ -21,10 +20,6 @@ const banner = `// ==UserScript==
 // @downloadURL  https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js
 // @icon         https://raw.githubusercontent.com/DawnMagnet/cf-studio/main/static/icons/icon-128.png
 // @description  Modern interface, split-screen code editor, problem preloading and fast translation.
-// @name:zh-CN   CF Studio — Codeforces 增强
-// @description:zh-CN   现代化界面、分屏代码编辑器、题目预加载与快速翻译。
-// @name:zh-TW   CF Studio — Codeforces 增強
-// @description:zh-TW   現代化介面、分割畫面程式編輯器、題目預先載入與快速翻譯。
 // @name:ja   CF Studio — Codeforces 拡張
 // @description:ja   モダンな UI、分割コードエディタ、問題の先読みと高速翻訳。
 // @name:ko   CF Studio — Codeforces 확장
@@ -43,6 +38,10 @@ const banner = `// ==UserScript==
 // @description:it   Interfaccia moderna, editor a schermo diviso, precaricamento e traduzione rapida.
 // @name:hi   CF Studio — Codeforces संवर्धित
 // @description:hi   आधुनिक इंटरफ़ेस, स्प्लिट-स्क्रीन कोड एडिटर, प्रश्न प्रीलोड और तेज़ अनुवाद।
+// @name:zh-CN   CF Studio — Codeforces 增强
+// @description:zh-CN   现代化界面、分屏代码编辑器、题目预加载与快速翻译。
+// @name:zh-TW   CF Studio — Codeforces 增強
+// @description:zh-TW   現代化介面、分割畫面程式編輯器、題目預先載入與快速翻譯。
 // @match        https://codeforces.com/*
 // @match        https://*.codeforces.com/*
 // @match        https://www.deepl.com/*

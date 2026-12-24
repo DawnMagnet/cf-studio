@@ -1,10 +1,5 @@
 #include <bits/extc++.h>
 #define REP(i, j) for (int i = 0; i < (j); ++i)
-#if !defined(ONLINE_JUDGE) && __has_include(<icecream.hpp>)
-#include <icecream.hpp>
-#else
-#define IC(...)
-#endif
 using namespace std;
 using ll = int64_t;
 auto __fastio__ = []() {

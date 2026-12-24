@@ -6,7 +6,7 @@ import { toast } from './dom';
 
 export function toRaw(source: Element): HTMLElement {
   const el = source.cloneNode(true) as HTMLElement;
-  el.querySelectorAll('.MathJax_Preview, .MathJax, .MathJax_Display, .MathJax_SVG, .MathJax_SVG_Display, .cfs-tr, .input-output-copier').forEach((n) => n.remove());
+  el.querySelectorAll('.MathJax_Preview, .MathJax, .MathJax_Display, .MathJax_SVG, .MathJax_SVG_Display, .cfs-tr, .cfs-md, .cfs-copy, .input-output-copier').forEach((n) => n.remove());
   el.querySelectorAll('script[type^="math/tex"]').forEach((s) => {
     const mark = s.getAttribute('type')!.includes('mode=display') ? '$$$$$$' : '$$$';
     s.replaceWith(mark + s.textContent + mark);
@@ -95,29 +95,63 @@ export function pretranslate(raw: Element) {
   if (texts.length) translateTexts(texts, true).catch(() => {});
 }
 
+// Blocks whose translation is on its way. "data-cfs-done" is only set once it is there,
+// because the translation-only view hides whatever carries it.
+const pending = new WeakMap<Element, Promise<boolean>>();
+// What one visit to DeepL's website takes; the other services are quick at this size too.
+const GROUP_CHARS = 1400;
+
 export async function translateStatement(root: Element): Promise<boolean> {
-  const jobs = translatableBlocks(root)
-    .filter((b) => !b.hasAttribute('data-cfs-done'))
-    .map((block) => ({ block, ...extract(block) }))
-    .filter((j) => j.text);
-  if (!jobs.length) return true;
-  jobs.forEach((j) => j.block.setAttribute('data-cfs-done', ''));
-  try {
-    const out = await translateTexts(jobs.map((j) => j.text));
-    jobs.forEach(({ block, parts }, i) => {
-      const tr = document.createElement(block.tagName === 'LI' ? 'span' : 'div');
-      tr.className = 'cfs-tr';
-      tr.append(restore(out[i], parts));
-      if (block.tagName === 'LI') block.append(tr);
-      else block.after(tr);
-      typeset(tr);
-    });
-    return true;
-  } catch (e) {
-    jobs.forEach((j) => j.block.removeAttribute('data-cfs-done'));
-    toast(t('翻译失败：{0}', (e as Error).message), 'error');
-    return false;
+  const blocks = translatableBlocks(root).filter((b) => !b.hasAttribute('data-cfs-done'));
+  const groups: { block: Element; text: string; parts: Node[] }[][] = [];
+  let size = 0;
+  for (const block of blocks) {
+    if (pending.has(block)) continue;
+    const job = { block, ...extract(block) };
+    if (!job.text) continue;
+    if (!groups.length || size + job.text.length >= GROUP_CHARS) {
+      groups.push([]);
+      size = 0;
+    }
+    groups[groups.length - 1].push(job);
+    size += job.text.length;
   }
+
+  let reported = false;
+  for (const jobs of groups) {
+    const done = translateTexts(jobs.map((j) => j.text)).then(
+      (out) => {
+        jobs.forEach(({ block, parts }, i) => {
+          const tr = document.createElement(block.tagName === 'LI' ? 'span' : 'div');
+          tr.className = 'cfs-tr';
+          tr.append(restore(out[i], parts));
+          if (block.tagName === 'LI') block.append(tr);
+          else block.after(tr);
+          block.setAttribute('data-cfs-done', '');
+          typeset(tr);
+        });
+        return true;
+      },
+      (e) => {
+        if (!reported) toast(t('翻译失败：{0}', (e as Error).message), 'error');
+        reported = true;
+        return false;
+      },
+    ).finally(() => jobs.forEach((j) => pending.delete(j.block)));
+    jobs.forEach((j) => pending.set(j.block, done));
+  }
+  // Includes what an earlier click asked for, so the button stays busy until all of it is in.
+  return (await Promise.all(blocks.map((b) => pending.get(b) ?? true))).every(Boolean);
+}
+
+/** Replaces each paragraph of a raw statement by its translation (cached ones come back at once). */
+export async function translatedCopy(raw: Element): Promise<Element> {
+  const jobs = translatableBlocks(raw).map((block) => ({ block, ...extract(block) })).filter((j) => j.text);
+  if (jobs.length) {
+    const out = await translateTexts(jobs.map((j) => j.text));
+    jobs.forEach(({ block, parts }, i) => block.replaceChildren(restore(out[i], parts)));
+  }
+  return raw;
 }
 
 export type ViewMode = 'original' | 'both' | 'translated';

@@ -12,7 +12,30 @@ const WAIT_MS = 30_000;
 const POLL_MS = 300;
 const TARGETS: Record<string, string> = { 'zh-Hans': 'zh-hans', 'zh-Hant': 'zh-hant', en: 'en-us' };
 
-let queue: Promise<unknown> = Promise.resolve();
+// Tabs open at the same time.
+const TABS = 3;
+// Requests this close together belong to one page and keep their order.
+const SAME_PAGE_MS = 1000;
+const waiting: { at: number; start: () => void }[] = [];
+let busy = 0;
+
+/** A free tab, ahead of anything still waiting for an earlier page. */
+async function slot<T>(at: number, task: () => Promise<T>): Promise<T> {
+  if (busy >= TABS) {
+    await new Promise<void>((start) => {
+      const older = waiting.findIndex((w) => w.at < at - SAME_PAGE_MS);
+      waiting.splice(older < 0 ? waiting.length : older, 0, { at, start });
+    });
+  } else busy++;
+  try {
+    return await task();
+  } finally {
+    const next = waiting.shift();
+    // The slot passes straight on, so nobody can slip in between.
+    if (next) next.start();
+    else busy--;
+  }
+}
 
 async function visit(text: string, target: string): Promise<string> {
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -48,19 +71,17 @@ async function run(texts: string[], target: string): Promise<string[]> {
     if (last && last.join('\n').length + t.length < LIMIT) last.push(t);
     else groups.push([t]);
   }
-  const out: string[] = [];
-  for (const group of groups) {
-    const got = lines(await visit(group.join('\n'), target));
-    if (got.length === group.length) out.push(...got);
-    // Lines were merged or split: redo this group a paragraph at a time.
-    else for (const t of group) out.push(lines(await visit(t, target)).join(' '));
-  }
-  return out;
+  const at = Date.now();
+  const read = async (text: string) => lines(await slot(at, () => visit(text, target)));
+  const done = await Promise.all(
+    groups.map(async (group) => {
+      const got = await read(group.join('\n'));
+      if (got.length === group.length) return got;
+      // Lines were merged or split: redo this group a paragraph at a time.
+      return Promise.all(group.map(async (t) => (await read(t)).join(' ')));
+    }),
+  );
+  return done.flat();
 }
 
-/** One tab at a time. */
-export const deeplWeb: ((texts: string[], target: string) => Promise<string[]>) | null = (texts, target) => {
-  const next = queue.then(() => run(texts, target));
-  queue = next.catch(() => {});
-  return next;
-};
+export const deeplWeb: ((texts: string[], target: string) => Promise<string[]>) | null = run;

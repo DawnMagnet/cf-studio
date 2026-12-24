@@ -1,6 +1,6 @@
 {
   "name": "cf-studio",
-  "version": "0.14.4",
+  "version": "0.14.5",
   "type": "module",
   "scripts": {
     "postinstall": "node tools/fetch-grammars.mjs",
@@ -8,9 +8,10 @@
     "watch": "node build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test:i18n": "node test/i18n.mjs",
-    "test": "node test/i18n.mjs && node test/kind.mjs && node build.mjs && node test/e2e.mjs",
+    "test": "node test/i18n.mjs && node test/kind.mjs && node build.mjs && node test/translate-view.mjs && node test/markdown.mjs && node test/e2e.mjs",
     "test:cph": "node build.mjs && node test/cph.mjs",
-    "test:kind": "node test/kind.mjs"
+    "test:kind": "node test/kind.mjs",
+    "test:ui": "node test/translate-view.mjs && node test/markdown.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

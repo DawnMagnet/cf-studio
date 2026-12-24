@@ -11,7 +11,8 @@ import { localizeSite } from './i18n';
 import { lang } from './lang';
 import { loadSettings, type Settings } from './shared';
 import { enablePrefetch, togglePalette } from './site';
-import { pretranslate, setView, translateStatement, viewLabel, type ViewMode } from './statement';
+import { addCopyButtons } from './markdown';
+import { pretranslate, setView, toRaw, translateStatement, viewLabel, type ViewMode } from './statement';
 import { openWorkspace, preloadWorkspace } from './load-workspace';
 
 
@@ -35,6 +36,8 @@ function enhanceProblemPage(settings: Settings) {
       translateBtn.classList.remove('cfs-busy');
     },
   }, t('翻译题面'));
+
+  addCopyButtons(statement, () => toRaw(statement), location.origin + location.pathname);
 
   statement.before(h('div', { class: 'cfs-problem-actions' },
     h('button', { class: 'cfs-btn cfs-primary', onclick: () => openWorkspace(ref, settings) }, t('⌨ 打开编辑器'), h('kbd', {}, 'Alt E')),

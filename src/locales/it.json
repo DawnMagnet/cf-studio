@@ -202,7 +202,10 @@
     "单样例": "Caso singolo",
     "多样例": "Più casi",
     "交互题": "Interattivo",
-    "题目类型": "Tipo di problema"
+    "题目类型": "Tipo di problema",
+    "复制题面 MD": "Copia testo MD",
+    "复制译文 MD": "Copia traduzione MD",
+    "复制失败：{0}": "Copia non riuscita: {0}"
   },
   "site": {
     "Home": "Home",

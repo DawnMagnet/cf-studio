@@ -202,7 +202,10 @@
     "单样例": "Un seul test",
     "多样例": "Plusieurs tests",
     "交互题": "Interactif",
-    "题目类型": "Type de problème"
+    "题目类型": "Type de problème",
+    "复制题面 MD": "Copier l’énoncé MD",
+    "复制译文 MD": "Copier la traduction MD",
+    "复制失败：{0}": "Échec de la copie : {0}"
   },
   "site": {
     "Home": "Accueil",

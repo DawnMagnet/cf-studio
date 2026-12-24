@@ -11,6 +11,8 @@ export interface Settings {
   autoTranslate: boolean;
   targetLang: string;
   provider: 'deepl' | 'microsoft' | 'google' | 'openai';
+  /** Set once the default became Microsoft: from then on a saved 'deepl' is a choice. */
+  providerDefault: number;
   deeplKey: string;
   openaiBase: string;
   openaiKey: string;
@@ -38,7 +40,8 @@ export const DEFAULTS: Settings = {
   pretranslate: false,
   autoTranslate: false,
   targetLang: 'zh-Hans',
-  provider: 'deepl',
+  provider: 'microsoft',
+  providerDefault: 2,
   deeplKey: '',
   openaiBase: 'https://api.openai.com/v1',
   openaiKey: '',
@@ -57,8 +60,8 @@ export async function loadSettings(): Promise<Settings> {
   const { settings } = await chrome.storage.local.get('settings');
   const saved = settings as Partial<Settings> | undefined;
   const merged = { ...DEFAULTS, ...saved };
-  // Saved before DeepL existed: "microsoft" was the default then, not a choice against DeepL.
-  if (saved && saved.deeplKey === undefined && saved.provider === 'microsoft') merged.provider = 'deepl';
+  // DeepL used to be the default, and without a key it means the slow website route.
+  if (saved && saved.providerDefault === undefined && merged.provider === 'deepl' && !merged.deeplKey) merged.provider = 'microsoft';
   // Older versions had a site language of its own, with Chinese as the only translation.
   if (saved && saved.uiLang === undefined && (saved as { siteLang?: string }).siteLang === 'zh') merged.uiLang = 'zh-Hans';
   setLang(merged.uiLang);

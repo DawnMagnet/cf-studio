@@ -12,6 +12,7 @@ import { createHistory } from './history';
 import { renderMath } from './math';
 import { pretranslate, setMathRenderer, setView, translateStatement, typeset, viewLabel, type ViewMode } from './statement';
 import { createTemplates, familyOf, kindLabel } from './templates';
+import { addCopyButtons } from './markdown';
 import { detectKind, type Kind } from './kind';
 import { languageList, submitSolution, watchVerdict, type Language } from './submit';
 import type { Settings } from './shared';
@@ -247,6 +248,11 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
         },
       }, t('复制')));
     });
+    addCopyButtons(statement, () => {
+      const raw = document.createElement('div');
+      raw.innerHTML = p.html;
+      return raw;
+    }, location.origin + cf.problemPath(ref));
     setView(statement, view);
     typeset(statement);
     alignSamples(statement);

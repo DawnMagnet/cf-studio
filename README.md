@@ -24,7 +24,8 @@
 | 🧩 **Split-screen solving** | `Alt+E` opens the editor, `Alt+←/→` switches problems without reloading, code is autosaved per problem and language |
 | ⌨️ **Editor** | CodeMirror with Tree-sitter highlighting, templates, fonts, themes and a ligature switch |
 | ▶️ **Run and submit** | `Ctrl+Enter` runs the samples on the Codeforces judge, `Ctrl+Shift+Enter` submits and shows the live verdict |
-| 🌐 **Translation** | Original / side by side / translated, formulas intact; DeepL, Microsoft, Google or an OpenAI-compatible API |
+| 🌐 **Translation** | Original / side by side / translated, formulas intact; Microsoft (default), DeepL, Google or an OpenAI-compatible API |
+| 📋 **Copy as Markdown** | The statement or its translation, formulas as TeX |
 | 🔌 **cph-ng** | Send problems to VS Code, submit from VS Code, see the connection status |
 | ⚡ **Fast** | Background preloading, local cache, prefetch on hover |
 | 🔍 **Command palette** | `Ctrl+K`, then `4A`, a contest number or a handle |

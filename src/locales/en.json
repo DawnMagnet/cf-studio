@@ -202,7 +202,10 @@
     "单样例": "Single test",
     "多样例": "Multi-test",
     "交互题": "Interactive",
-    "题目类型": "Problem type"
+    "题目类型": "Problem type",
+    "复制题面 MD": "Copy statement MD",
+    "复制译文 MD": "Copy translation MD",
+    "复制失败：{0}": "Copy failed: {0}"
   },
   "site": {}
 }

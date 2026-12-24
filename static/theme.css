@@ -390,3 +390,13 @@ html.cfs-on img[src*="/blog/comments_"] { content: url("data:image/svg+xml,%3Csv
 html.cfs-on .topic > div:has(> img[src*="/blog/tags"]) > span { font-size: 0 !important; }
 html.cfs-on .topic > div > span > a.tag { font-size: 12px; }
 html.cfs-dark .topic-rating[style*="green"] { color: var(--ok) !important; }
+
+/* A long sample line scrolls the block: separators and highlights must reach its end. */
+.problem-statement .sample-test pre:has(> div) { display: grid; grid-template-columns: minmax(max-content, 1fr); align-content: start; }
+.problem-statement .sample-test pre { overflow-x: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent; }
+
+/* ---------- copy as Markdown, beside the title ---------- */
+.problem-statement .header .cfs-md { display: inline-flex; gap: 6px; margin: 0; padding: 0; background: none; }
+.problem-statement .header .cfs-md button { border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted-fg); font: 500 11px/1.8 var(--sans, sans-serif); padding: 0 10px; cursor: pointer; white-space: nowrap; }
+.problem-statement .header .cfs-md button:hover { color: var(--fg); border-color: var(--muted-fg); }
+.problem-statement .header .cfs-md button:disabled { opacity: .6; cursor: wait; }

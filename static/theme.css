@@ -353,3 +353,40 @@ html.cfs-on .cfs-filters select { width: 160px; height: 32px; font: 500 12.5px v
 /* Interface language picker. */
 html.cfs-on #header .cfs-lang { min-width: 108px; }
 #cfs-ws .cfs-bar .cfs-lang { width: 120px; flex: none; }
+
+/* ---------- blog posts and comments: votes, attachments, tags, byline ---------- */
+html.cfs-on img[src*="/actions/voteup"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%204%204%2012h4.5v7h7v-7H20z%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/actions/votedown"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2020%204%2012h4.5V5h7v7H20z%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/actions/voteup-green"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27%2316a34a%27%20stroke%3D%27%2316a34a%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%204%204%2012h4.5v7h7v-7H20z%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/actions/votedown-red"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27%23dc2626%27%20stroke%3D%27%23dc2626%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2020%204%2012h4.5V5h7v7H20z%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/actions/vote"] { width: 18px; height: 18px; padding: 4px; border-radius: 999px; vertical-align: middle; top: 0 !important; }
+html.cfs-on a:hover > img[src*="/actions/vote"] { background: var(--border); }
+
+/* Attachment and tags: one wrapping row of chips. */
+html.cfs-on .topic > div:has(> img:is([src*="/icons/paperclip"], [src*="/blog/tags"])) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 8px 10px 0; padding: 0 !important; font-size: 0 !important; line-height: 1 !important; vertical-align: middle; }
+html.cfs-on .topic > div > img:is([src*="/icons/paperclip"], [src*="/blog/tags"]) { width: 15px; height: 15px; vertical-align: middle; }
+html.cfs-on .topic > div > img[src*="/icons/paperclip"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m21%2011-8.6%208.6a5.5%205.5%200%200%201-7.8-7.8l9.2-9.2a3.7%203.7%200%200%201%205.2%205.2l-9.2%209.2a1.8%201.8%200%200%201-2.6-2.6L15.700%205.900%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on .topic > div > img[src*="/blog/tags"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2012V4a1%201%200%200%201%201-1h8l9%209-9%209z%27%2F%3E%3Ccircle%20cx%3D%278%27%20cy%3D%278%27%20r%3D%271.3%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on .topic > div:has(> img:is([src*="/icons/paperclip"], [src*="/blog/tags"])) > span { padding: 5px 11px !important; border: 1px solid var(--border); border-radius: 999px; background: var(--muted); color: var(--muted-fg); font: 12px/1.4 var(--sans); }
+html.cfs-on .topic > div > span > a.notice { color: var(--fg) !important; font-weight: 500; }
+
+/* Votes on the left, author, date and comments on the right. */
+html.cfs-on .topic .roundbox.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 7px 10px !important; }
+html.cfs-on .roundbox.meta > :is(br, .roundbox-lt, .roundbox-rt) { display: none; }
+html.cfs-on .roundbox.meta > :is(div, span):not([class$="-meta"]) { position: static !important; float: none !important; }
+html.cfs-on .roundbox.meta > :is(div, span):empty { display: none; }
+html.cfs-on .roundbox.meta :is(.left-meta, .right-meta) { float: none; }
+html.cfs-on .roundbox.meta .right-meta { margin-left: auto; }
+html.cfs-on .roundbox.meta ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+html.cfs-on .roundbox.meta li { display: flex; align-items: center; gap: 6px; float: none; margin: 0; padding: 0; line-height: 1.4 !important; }
+html.cfs-on .roundbox.meta .left-meta ul { padding: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
+html.cfs-on .roundbox.meta .topic-rating { min-width: 34px; bottom: 0 !important; text-align: center; font: 700 13px var(--sans) !important; }
+html.cfs-on .roundbox.meta .right-meta ul { gap: 18px; color: var(--muted-fg); font: 13px var(--sans); }
+html.cfs-on .roundbox.meta .right-meta img { width: 15px; height: 15px; top: 0 !important; vertical-align: middle; }
+html.cfs-on img[src*="/blog/user_"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M4%2021a8%208%200%200%201%2016%200%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/blog/date_"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2716%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M3%2010h18M8%203v4M16%203v4%27%2F%3E%3C%2Fsvg%3E"); }
+html.cfs-on img[src*="/blog/comments_"] { content: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238a8a94%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2014a3%203%200%200%201-3%203H9l-5%204V7a3%203%200%200%201%203-3h11a3%203%200%200%201%203%203z%27%2F%3E%3C%2Fsvg%3E"); }
+/* The commas between tags sit inside the chips. */
+html.cfs-on .topic > div:has(> img[src*="/blog/tags"]) > span { font-size: 0 !important; }
+html.cfs-on .topic > div > span > a.tag { font-size: 12px; }
+html.cfs-dark .topic-rating[style*="green"] { color: var(--ok) !important; }

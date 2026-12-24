@@ -1,0 +1,50 @@
+{
+ "format": 1,
+ "templates": {
+  "c": {
+   "interactive": "#include <stdio.h>\n#include <stdlib.h>\n\nstatic int ask(int x) {\n    printf(\"? %d\\n\", x);\n    fflush(stdout);\n    int reply;\n    if (scanf(\"%d\", &reply) != 1 || reply == -1) exit(0);\n    return reply;\n}\n\nstatic void solve(void) {\n\n}\n\nint main(void) {\n    int t;\n    if (scanf(\"%d\", &t) != 1) return 0;\n    while (t--) solve();\n    return 0;\n}\n",
+   "multi": "#include <stdio.h>\n\nstatic void solve(void) {\n\n}\n\nint main(void) {\n    int t;\n    if (scanf(\"%d\", &t) != 1) return 0;\n    while (t--) solve();\n    return 0;\n}\n",
+   "single": "#include <stdio.h>\n\nint main(void) {\n\n    return 0;\n}\n"
+  },
+  "cpp": {
+   "interactive": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Keep cin tied and end every query with endl, so it is flushed.\nint ask(int x) {\n    cout << \"? \" << x << endl;\n    int reply;\n    if (!(cin >> reply) || reply == -1) exit(0);\n    return reply;\n}\n\nvoid solve() {\n\n}\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) solve();\n}\n",
+   "multi": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid solve() {\n\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int t;\n    cin >> t;\n    while (t--) solve();\n}\n",
+   "single": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    return 0;\n}\n"
+  },
+  "csharp": {
+   "interactive": "using System;\n\nclass Program {\n    static int Ask(int x) {\n        Console.WriteLine(\"? \" + x);\n        Console.Out.Flush();\n        int reply = int.Parse(Console.ReadLine());\n        if (reply == -1) Environment.Exit(0);\n        return reply;\n    }\n\n    static void Solve() {\n    }\n\n    static void Main() {\n        for (int t = int.Parse(Console.ReadLine()); t > 0; t--) Solve();\n    }\n}\n",
+   "multi": "using System;\n\nclass Program {\n    static void Solve() {\n    }\n\n    static void Main() {\n        for (int t = int.Parse(Console.ReadLine()); t > 0; t--) Solve();\n    }\n}\n",
+   "single": "using System;\n\nclass Program {\n    static void Main() {\n    }\n}\n"
+  },
+  "go": {
+   "interactive": "package main\n\nimport (\n    \"bufio\"\n    . \"fmt\"\n    \"os\"\n)\n\nvar in = bufio.NewReader(os.Stdin)\n\n// Println writes straight to stdout, so nothing needs flushing.\nfunc ask(x int) int {\n    Println(\"?\", x)\n    var reply int\n    if _, err := Fscan(in, &reply); err != nil || reply == -1 {\n        os.Exit(0)\n    }\n    return reply\n}\n\nfunc solve() {\n\n}\n\nfunc main() {\n    var t int\n    for Fscan(in, &t); t > 0; t-- {\n        solve()\n    }\n}\n",
+   "multi": "package main\n\nimport (\n    \"bufio\"\n    . \"fmt\"\n    \"os\"\n)\n\nfunc solve(in *bufio.Reader, out *bufio.Writer) {\n\n}\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    out := bufio.NewWriter(os.Stdout)\n    defer out.Flush()\n\n    var t int\n    for Fscan(in, &t); t > 0; t-- {\n        solve(in, out)\n    }\n}\n",
+   "single": "package main\n\nimport (\n    \"bufio\"\n    . \"fmt\"\n    \"os\"\n)\n\nfunc main() {\n    in := bufio.NewReader(os.Stdin)\n    out := bufio.NewWriter(os.Stdout)\n    defer out.Flush()\n\n    var n int\n    Fscan(in, &n)\n    Fprintln(out, n)\n}\n"
+  },
+  "java": {
+   "interactive": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    static BufferedReader in = new BufferedReader(new InputStreamReader(System.in));\n\n    static int ask(int x) throws IOException {\n        System.out.println(\"? \" + x);\n        System.out.flush();\n        int reply = Integer.parseInt(in.readLine().trim());\n        if (reply == -1) System.exit(0);\n        return reply;\n    }\n\n    static void solve() throws IOException {\n    }\n\n    public static void main(String[] args) throws IOException {\n        for (int t = Integer.parseInt(in.readLine().trim()); t > 0; t--) solve();\n    }\n}\n",
+   "multi": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    static StreamTokenizer in = new StreamTokenizer(new BufferedInputStream(System.in));\n\n    static int nextInt() throws IOException {\n        in.nextToken();\n        return (int) in.nval;\n    }\n\n    static void solve(PrintWriter out) throws IOException {\n    }\n\n    public static void main(String[] args) throws IOException {\n        PrintWriter out = new PrintWriter(System.out);\n        for (int t = nextInt(); t > 0; t--) solve(out);\n        out.flush();\n    }\n}\n",
+   "single": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    static StreamTokenizer in = new StreamTokenizer(new BufferedInputStream(System.in));\n\n    static int nextInt() throws IOException {\n        in.nextToken();\n        return (int) in.nval;\n    }\n\n    public static void main(String[] args) throws IOException {\n        PrintWriter out = new PrintWriter(System.out);\n\n        out.flush();\n    }\n}\n"
+  },
+  "javascript": {
+   "interactive": "const rl = require('readline').createInterface({ input: process.stdin });\nconst lines = rl[Symbol.asyncIterator]();\nconst read = async () => Number((await lines.next()).value);\n\nasync function ask(x) {\n  console.log(`? ${x}`);\n  const reply = await read();\n  if (reply === -1) process.exit(0);\n  return reply;\n}\n\nasync function solve() {\n\n}\n\n(async () => {\n  for (let t = await read(); t > 0; t--) await solve();\n  rl.close();\n})();\n",
+   "multi": "const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nlet at = 0;\nconst next = () => lines[at++].trim();\n\nfunction solve() {\n\n}\n\nfor (let t = Number(next()); t > 0; t--) solve();\n",
+   "single": "const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nlet at = 0;\nconst next = () => lines[at++].trim();\n\nfunction main() {\n\n}\n\nmain();\n"
+  },
+  "kotlin": {
+   "interactive": "import kotlin.system.exitProcess\n\nfun ask(x: Int): Int {\n    println(\"? $x\")\n    System.out.flush()\n    val reply = readln().trim().toInt()\n    if (reply == -1) exitProcess(0)\n    return reply\n}\n\nfun solve() {\n\n}\n\nfun main() {\n    repeat(readln().trim().toInt()) { solve() }\n}\n",
+   "multi": "fun solve() {\n\n}\n\nfun main() {\n    repeat(readln().trim().toInt()) { solve() }\n}\n",
+   "single": "fun main() {\n\n}\n"
+  },
+  "python": {
+   "interactive": "import sys\n\ninput = sys.stdin.readline\n\ndef ask(x):\n    print(\"?\", x, flush=True)\n    reply = int(input())\n    if reply == -1:\n        sys.exit()\n    return reply\n\ndef solve():\n    pass\n\nfor _ in range(int(input())):\n    solve()\n",
+   "multi": "import sys\n\ninput = sys.stdin.readline\n\ndef solve():\n    pass\n\nfor _ in range(int(input())):\n    solve()\n",
+   "single": "import sys\n\ninput = sys.stdin.readline\n\ndef main():\n    pass\n\nmain()\n"
+  },
+  "rust": {
+   "interactive": "use std::io::*;\n\nfn read() -> i64 {\n    let mut line = String::new();\n    stdin().read_line(&mut line).unwrap();\n    line.trim().parse().unwrap()\n}\n\nfn ask(x: i64) -> i64 {\n    println!(\"? {}\", x);\n    stdout().flush().unwrap();\n    let reply = read();\n    if reply == -1 {\n        std::process::exit(0);\n    }\n    reply\n}\n\nfn solve() {\n\n}\n\nfn main() {\n    for _ in 0..read() {\n        solve();\n    }\n}\n",
+   "multi": "use std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let mut it = s.split_ascii_whitespace();\n    let mut next = || it.next().unwrap().parse::<i64>().unwrap();\n    for _ in 0..next() {\n\n    }\n}\n",
+   "single": "use std::io::*;\n\nfn main() {\n    let mut s = String::new();\n    stdin().read_to_string(&mut s).unwrap();\n    let mut it = s.split_ascii_whitespace();\n    let mut next = || it.next().unwrap().parse::<i64>().unwrap();\n\n}\n"
+  }
+ }
+}

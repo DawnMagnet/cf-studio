@@ -1,6 +1,9 @@
 import * as esbuild from 'esbuild';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { packTemplates } from './tools/pack-templates.mjs';
+
+await packTemplates();
 
 const katexVersion = JSON.parse(await readFile('node_modules/katex/package.json', 'utf8')).version;
 
@@ -11,7 +14,7 @@ const treeSitterVersion = JSON.parse(await readFile('node_modules/web-tree-sitte
 const banner = `// ==UserScript==
 // @name         CF Studio — Codeforces enhanced
 // @namespace    cf-studio
-// @version      0.13.1
+// @version      0.14.0
 // @author       DawnMagnet
 // @license      MIT
 // @homepageURL  https://github.com/DawnMagnet/cf-studio
@@ -61,6 +64,8 @@ const banner = `// ==UserScript==
 // @connect      api.deepl.com
 // @connect      api-free.deepl.com
 // @connect      localhost
+// @connect      github.com
+// @connect      githubusercontent.com
 // @connect      *
 // ==/UserScript==
 `;

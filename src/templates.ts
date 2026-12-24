@@ -3,16 +3,30 @@ import { t } from './lang';
 import { h, toast } from './dom';
 import { createEditor } from './editor';
 import { FAMILIES, familyOf } from './families';
+import type { Kind } from './kind';
+import bundled from './templates.json';
 
 export { familyOf };
-const builtIn = (id: string) => FAMILIES.find((f) => f[0] === id)![3];
+const RELEASED = 'https://github.com/DawnMagnet/cf-studio/releases/latest/download/templates.json';
+const PACK = 'templates-released';
+const EVERY = 6 * 3600_000;
+type Pack = Record<string, Partial<Record<Kind, string>>>;
 
-const codeKey = (id: string) => `template:${id}`;
-const urlKey = (id: string) => `template-url:${id}`;
+export const kindLabel = (kind: Kind) => ({ single: t('单样例'), multi: t('多样例'), interactive: t('交互题') })[kind];
 
-async function read(id: string): Promise<{ code: string; url: string }> {
-  const got = await chrome.storage.local.get([codeKey(id), urlKey(id)]);
-  return { code: (got[codeKey(id)] as string | null | undefined) ?? builtIn(id), url: (got[urlKey(id)] as string) || '' };
+// A language's own template for a kind, and the older one that served every kind.
+const codeKey = (id: string, kind: Kind) => `template:${id}:${kind}`;
+const urlKey = (id: string, kind: Kind) => `template-url:${id}:${kind}`;
+
+let pack: Pack = bundled.templates;
+const builtIn = (id: string, kind: Kind) => pack[id]?.[kind] ?? FAMILIES.find((f) => f[0] === id)![3];
+
+async function read(id: string, kind: Kind): Promise<{ code: string; url: string; fallback: string }> {
+  const got = await chrome.storage.local.get([codeKey(id, kind), urlKey(id, kind), `template:${id}`, `template-url:${id}`]);
+  const fallback = (got[`template:${id}`] as string | undefined) ?? builtIn(id, kind);
+  const own = got[codeKey(id, kind)] as string | undefined;
+  const url = own === undefined ? got[`template-url:${id}`] : got[urlKey(id, kind)];
+  return { code: own ?? fallback, url: (url as string) || '', fallback };
 }
 
 /** Turns the address of a page showing a file into the address of the file itself. */
@@ -38,17 +52,32 @@ async function download(url: string): Promise<string> {
   return text.replace(/\r\n/g, '\n');
 }
 
-export function createTemplates(current: () => { family: string; code: string }, apply: (code: string) => void, look: () => string, changed: (family: string, before: string, after: string) => void) {
+export function createTemplates(current: () => { family: string; kind: Kind; code: string }, apply: (code: string) => void, look: () => string, changed: (family: string, before: string, after: string) => void) {
   const refreshed = new Set<string>();
 
+  /** Templates published with the latest release, looked for now and then. */
+  const ready = (async () => {
+    const saved = (await chrome.storage.local.get(PACK))[PACK] as { at: number; templates: Pack } | undefined;
+    if (saved) pack = { ...bundled.templates, ...saved.templates };
+    if (saved && Date.now() - saved.at < EVERY) return;
+    // Not awaited: the editor never waits for the network.
+    download(RELEASED).then(async (text) => {
+      const next = JSON.parse(text) as { format: number; templates: Pack };
+      if (next.format !== 1) return;
+      pack = { ...bundled.templates, ...next.templates };
+      await chrome.storage.local.set({ [PACK]: { at: Date.now(), templates: next.templates } });
+    }).catch(() => {}); // Offline or not reachable: the bundled ones work.
+  })().catch(() => {});
+
   /** The template to start from. A linked one is re-read once per visit, in the background. */
-  async function get(id: string): Promise<string> {
-    const { code, url } = await read(id);
-    if (url && !refreshed.has(id)) {
-      refreshed.add(id);
+  async function get(id: string, kind: Kind): Promise<string> {
+    await ready;
+    const { code, url } = await read(id, kind);
+    if (url && !refreshed.has(`${id}:${kind}`)) {
+      refreshed.add(`${id}:${kind}`);
       download(url).then(async (fresh) => {
-        if (fresh === code || (await read(id)).url !== url) return;
-        await chrome.storage.local.set({ [codeKey(id)]: fresh });
+        if (fresh === code || (await read(id, kind)).url !== url) return;
+        await chrome.storage.local.set({ [codeKey(id, kind)]: fresh, [urlKey(id, kind)]: url });
         changed(id, code, fresh);
       }).catch(() => {}); // Offline or gone: the copy from last time still works.
     }
@@ -56,9 +85,12 @@ export function createTemplates(current: () => { family: string; code: string },
   }
 
   let shown = 'cpp';
-  let stored = { code: '', url: '' };
+  let shownKind: Kind = 'single';
+  let stored = { code: '', url: '', fallback: '' };
 
   const select = h('select', { class: 'cfs-select', 'aria-label': t('模板语言') }, ...FAMILIES.map(([id, label]) => h('option', { value: id }, id === 'text' ? t('其他语言') : label)));
+  const kinds: Kind[] = ['single', 'multi', 'interactive'];
+  const kindSelect = h('select', { class: 'cfs-select', 'aria-label': t('题目类型') }, ...kinds.map((k) => h('option', { value: k }, kindLabel(k))));
   const link = h('input', { type: 'url', class: 'cfs-input', 'aria-label': t('模板链接'), placeholder: t('可选：GitHub / Gist / Raw 链接，填了就以链接内容为准') });
   const host = h('div', { class: 'cfs-editor cfs-template-code', 'aria-label': t('模板代码') });
   // Built the first time the dialog is opened.
@@ -72,10 +104,13 @@ export function createTemplates(current: () => { family: string; code: string },
     host.classList.toggle('cfs-locked', linked);
   };
 
-  async function open(id: string) {
+  async function open(id: string, kind: Kind) {
     shown = id;
+    shownKind = kind;
     select.value = id;
-    stored = await read(id);
+    kindSelect.value = kind;
+    await ready;
+    stored = await read(id, kind);
     host.style.cssText = look();
     text().load(stored.code, id);
     link.value = stored.url;
@@ -86,6 +121,7 @@ export function createTemplates(current: () => { family: string; code: string },
   /** Stores what the dialog shows. Returns false if the link could not be read. */
   async function commit(force = false): Promise<boolean> {
     const id = shown;
+    const kind = shownKind;
     const url = link.value.trim();
     const before = stored.code;
     let code = text().code;
@@ -94,15 +130,17 @@ export function createTemplates(current: () => { family: string; code: string },
       if (url) {
         status.textContent = t('正在读取链接…');
         code = await download(url);
-        refreshed.add(id);
+        refreshed.add(`${id}:${kind}`);
       }
     } catch (e) {
       status.textContent = (e as Error).message;
       return false;
     }
-    await chrome.storage.local.set({ [codeKey(id)]: code, [urlKey(id)]: url });
-    stored = { code, url };
-    if (shown === id && text().code !== code) text().load(code, id);
+    // Nothing of the user's own: keep following the released templates.
+    if (!url && code === stored.fallback) await chrome.storage.local.remove([codeKey(id, kind), urlKey(id, kind)]);
+    else await chrome.storage.local.set({ [codeKey(id, kind)]: code, [urlKey(id, kind)]: url });
+    stored = { ...stored, code, url };
+    if (shown === id && shownKind === kind && text().code !== code) text().load(code, id);
     status.textContent = t('已保存');
     changed(id, before, code);
     return true;
@@ -117,7 +155,7 @@ export function createTemplates(current: () => { family: string; code: string },
   }
 
   const dialog = h('div', { class: 'cfs-dialog', role: 'dialog', 'aria-label': t('代码模板') },
-    h('div', { class: 'cfs-dialog-row' }, h('strong', {}, t('代码模板')), select, h('span', { class: 'cfs-spacer' }), button(t('关闭'), close)),
+    h('div', { class: 'cfs-dialog-row' }, h('strong', {}, t('代码模板')), select, kindSelect, h('span', { class: 'cfs-spacer' }), button(t('关闭'), close)),
     link,
     host,
     h('div', { class: 'cfs-dialog-row' },
@@ -129,7 +167,7 @@ export function createTemplates(current: () => { family: string; code: string },
       button(t('恢复默认'), () => {
         link.value = '';
         syncLink();
-        text().load(builtIn(shown), shown);
+        text().load(stored.fallback, shown);
       }),
       button(t('套用到编辑器'), async () => {
         if (!(await commit())) return;
@@ -146,14 +184,17 @@ export function createTemplates(current: () => { family: string; code: string },
   overlay.hidden = true;
 
   link.addEventListener('input', syncLink);
-  select.addEventListener('change', async () => {
+  const reopen = async () => {
     const next = select.value;
+    const nextKind = kindSelect.value as Kind;
     if (!(await commit())) toast(t('链接读取失败，这次的改动没有保存'), 'error');
-    await open(next);
-  });
+    await open(next, nextKind);
+  };
+  select.addEventListener('change', reopen);
+  kindSelect.addEventListener('change', reopen);
 
   const trigger = button(t('模板'), async () => {
-    await open(current().family);
+    await open(current().family, current().kind);
     overlay.hidden = false;
   });
 

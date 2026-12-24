@@ -284,7 +284,7 @@ try {
   // Per-language templates: typed in, and followed from a link.
   const templateServer = createServer((_, res) => res.writeHead(200, { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'text/plain' }).end('// from-link\r\nint main() {}\n'));
   await new Promise((done) => templateServer.listen(0, '127.0.0.1', done));
-  await ws.getByRole('button', { name: '模板', exact: true }).click();
+  await ws.getByRole('button', { name: '模板 · 单样例' }).click();
   const dialog = ws.locator('.cfs-dialog');
   await dialog.getByLabel('模板语言').selectOption('go');
   // Go is not built in: its grammar is fetched now, and the template gets coloured.

@@ -49,6 +49,12 @@
 
 建议停用其他改造 Codeforces 页面的脚本（如 Codeforces Better），避免两者同时改页面。
 
+## 🧱 代码模板
+
+按题面自动识别**单样例**、**多样例**或**交互题**，并用对应的模板开题，支持 C++、C、Python、Java、Kotlin、Rust、Go、C#、JavaScript。
+
+默认模板在 [`templates/`](templates)，随每次发版发布，已安装的版本会自动拉取新版。你自己为某语言某题型设置的模板（手写或链接 GitHub / Gist）优先。
+
 ## 🔌 搭配 cph-ng
 
 可替代 Competitive Companion 和 CPH-NG Submit 两个扩展。

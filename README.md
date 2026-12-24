@@ -49,6 +49,12 @@
 
 Disable other scripts that restyle Codeforces (such as Codeforces Better) so two of them do not edit the same page.
 
+## 🧱 Templates
+
+CF Studio reads the statement, decides whether the problem is **single test**, **multi-test** or **interactive**, and starts you from the matching template for C++, C, Python, Java, Kotlin, Rust, Go, C# or JavaScript.
+
+The defaults live in [`templates/`](templates) and ship with every release; installed copies pick up newer ones on their own. Your own template for a language and kind (typed in, or linked from GitHub / Gist) always wins.
+
 ## 🔌 With cph-ng
 
 Replaces both the Competitive Companion and CPH-NG Submit extensions.

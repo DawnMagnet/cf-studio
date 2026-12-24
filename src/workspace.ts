@@ -11,7 +11,8 @@ import { createEditor } from './editor';
 import { createHistory } from './history';
 import { renderMath } from './math';
 import { pretranslate, setMathRenderer, setView, translateStatement, typeset, viewLabel, type ViewMode } from './statement';
-import { createTemplates, familyOf } from './templates';
+import { createTemplates, familyOf, kindLabel } from './templates';
+import { detectKind, type Kind } from './kind';
 import { languageList, submitSolution, watchVerdict, type Language } from './submit';
 import type { Settings } from './shared';
 
@@ -49,6 +50,10 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
   let generation = 0;
   // Where the text now in the editor belongs. It lags behind `ref` while another problem loads.
   let activeKey = '';
+  // Settles once the statement of the problem on screen says what shape of program it wants.
+  let kind: Kind = 'single';
+  let setKind: (next: Kind) => void = () => {};
+  let kindKnown = new Promise<Kind>((done) => (setKind = done));
   const originalUrl = location.href;
   const originalTitle = document.title;
   const abort = new AbortController();
@@ -148,7 +153,7 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
   resizer.addEventListener('dblclick', () => setPanel({ collapsed: !panelState.collapsed }));
 
   const templates = createTemplates(
-    () => ({ family: familyOf(currentLang().name), code: editor.code }),
+    () => ({ family: familyOf(currentLang().name), kind, code: editor.code }),
     (code) => {
       editor.replace(code);
       editor.focus();
@@ -188,7 +193,7 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
     flush();
     const key = codeKey();
     const family = familyOf(currentLang().name);
-    const code = (await drafts.load(key)) ?? (await templates.get(family));
+    const code = (await drafts.load(key)) ?? (await templates.get(family, await kindKnown));
     if (key !== codeKey()) return;
     activeKey = key;
     editor.load(code, family);
@@ -220,6 +225,9 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
 
   function renderStatement(p: cf.Problem) {
     problem = p;
+    kind = detectKind(p.html);
+    setKind(kind);
+    templates.button.textContent = `${t('模板')} · ${kindLabel(kind)}`;
     statement.innerHTML = p.html; // sanitised by toRaw()
     statement.querySelectorAll('.sample-test .input, .sample-test .output').forEach((box) => {
       const pre = box.querySelector('pre');
@@ -251,6 +259,8 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
     flush();
     ref = next;
     problem = null;
+    setKind('single'); // Releases a load still waiting for the problem left behind.
+    kindKnown = new Promise<Kind>((done) => (setKind = done));
     renderTabs();
     nativeLink.href = cf.problemPath(ref);
     history.replaceState(history.state, '', cf.problemPath(ref));
@@ -274,7 +284,9 @@ export function openWorkspace(initial: cf.ProblemRef, settings: Settings) {
       renderStatement(p);
       renderTests();
     } catch (e) {
-      if (gen === generation) statement.replaceChildren(h('div', { class: 'cfs-loading' }, (e as Error).message));
+      if (gen !== generation) return;
+      setKind('single');
+      statement.replaceChildren(h('div', { class: 'cfs-loading' }, (e as Error).message));
     }
   }
 

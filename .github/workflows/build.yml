@@ -45,3 +45,18 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes cf-studio-extension.zip dist-userscript/cf-studio.user.js src/templates.json
         env:
           GH_TOKEN: ${{ github.token }}
+      # jsDelivr serves files from branches, not release assets: keep the latest ones on "dist".
+      - name: Publish to the dist branch
+        run: |
+          mkdir out
+          cp dist-userscript/cf-studio.user.js src/templates.json out/
+          cd out
+          git init -q -b dist
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "$GITHUB_REF_NAME"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" dist
+          for f in cf-studio.user.js templates.json; do
+            curl -fsS "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@dist/$f" > /dev/null
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}

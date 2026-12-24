@@ -10,7 +10,7 @@
 
 [English](README.md) · **简体中文**
 
-[**安装油猴版**](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js) · [下载扩展版](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip) · [反馈问题](https://github.com/DawnMagnet/cf-studio/issues)
+[**安装油猴版**](https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js) · [下载扩展版](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip) · [反馈问题](https://github.com/DawnMagnet/cf-studio/issues)
 
 </div>
 
@@ -43,7 +43,7 @@
 
 ## 📦 安装
 
-**油猴版**：装好 [Tampermonkey](https://www.tampermonkey.net/) 后点 [安装链接](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js)，之后自动更新。
+**油猴版**：装好 [Tampermonkey](https://www.tampermonkey.net/) 后点 [安装链接](https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js)，之后自动更新。
 
 **扩展版**（Chrome / Edge）：下载 [cf-studio-extension.zip](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip) 并解压，在 `chrome://extensions` 开启“开发者模式”，“加载已解压的扩展程序”选解压出的目录。
 

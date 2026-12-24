@@ -7,7 +7,11 @@ import type { Kind } from './kind';
 import bundled from './templates.json';
 
 export { familyOf };
-const RELEASED = 'https://github.com/DawnMagnet/cf-studio/releases/latest/download/templates.json';
+// The CDN first: GitHub downloads are very slow or unreachable from some networks.
+const RELEASED = [
+  'https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/templates.json',
+  'https://github.com/DawnMagnet/cf-studio/releases/latest/download/templates.json',
+];
 const PACK = 'templates-released';
 const EVERY = 6 * 3600_000;
 type Pack = Record<string, Partial<Record<Kind, string>>>;
@@ -61,7 +65,7 @@ export function createTemplates(current: () => { family: string; kind: Kind; cod
     if (saved) pack = { ...bundled.templates, ...saved.templates };
     if (saved && Date.now() - saved.at < EVERY) return;
     // Not awaited: the editor never waits for the network.
-    download(RELEASED).then(async (text) => {
+    download(RELEASED[0]).catch(() => download(RELEASED[1])).then(async (text) => {
       const next = JSON.parse(text) as { format: number; templates: Pack };
       if (next.format !== 1) return;
       pack = { ...bundled.templates, ...next.templates };

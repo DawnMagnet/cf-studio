@@ -10,7 +10,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[**Install userscript**](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js) · [Download extension](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip) · [Report an issue](https://github.com/DawnMagnet/cf-studio/issues)
+[**Install userscript**](https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js) · [Download extension](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip) · [Report an issue](https://github.com/DawnMagnet/cf-studio/issues)
 
 </div>
 
@@ -43,7 +43,7 @@
 
 ## 📦 Install
 
-**Userscript:** install [Tampermonkey](https://www.tampermonkey.net/), then open the [install link](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js). It updates itself afterwards.
+**Userscript:** install [Tampermonkey](https://www.tampermonkey.net/), then open the [install link](https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js). It updates itself afterwards.
 
 **Extension (Chrome / Edge):** download and unzip [cf-studio-extension.zip](https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio-extension.zip), enable developer mode on `chrome://extensions`, choose "Load unpacked" and pick the unzipped folder.
 

@@ -14,14 +14,14 @@ const treeSitterVersion = JSON.parse(await readFile('node_modules/web-tree-sitte
 const banner = `// ==UserScript==
 // @name         CF Studio — Codeforces enhanced
 // @namespace    cf-studio
-// @version      0.14.2
+// @version      0.14.3
 // @author       DawnMagnet
 // @license      MIT
 // @homepageURL  https://github.com/DawnMagnet/cf-studio
 // @supportURL   https://github.com/DawnMagnet/cf-studio/issues
-// @updateURL    https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js
-// @downloadURL  https://github.com/DawnMagnet/cf-studio/releases/latest/download/cf-studio.user.js
-// @icon         https://raw.githubusercontent.com/DawnMagnet/cf-studio/main/static/icons/icon-128.png
+// @updateURL    https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js
+// @downloadURL  https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@dist/cf-studio.user.js
+// @icon         https://cdn.jsdelivr.net/gh/DawnMagnet/cf-studio@main/static/icons/icon-128.png
 // @description  Modern interface, split-screen code editor, problem preloading and fast translation.
 // @name:ja   CF Studio — Codeforces 拡張
 // @description:ja   モダンな UI、分割コードエディタ、問題の先読みと高速翻訳。
@@ -64,6 +64,7 @@ const banner = `// ==UserScript==
 // @connect      api.deepl.com
 // @connect      api-free.deepl.com
 // @connect      localhost
+// @connect      cdn.jsdelivr.net
 // @connect      github.com
 // @connect      githubusercontent.com
 // @connect      *

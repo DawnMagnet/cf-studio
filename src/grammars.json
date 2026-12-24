@@ -1,0 +1,82 @@
+{
+  "cpp": {
+    "pkg": "tree-sitter-cpp",
+    "version": "0.23.4",
+    "file": "tree-sitter-cpp.wasm"
+  },
+  "c": {
+    "pkg": "tree-sitter-c",
+    "version": "0.24.1",
+    "file": "tree-sitter-c.wasm"
+  },
+  "python": {
+    "pkg": "tree-sitter-python",
+    "version": "0.25.0",
+    "file": "tree-sitter-python.wasm"
+  },
+  "java": {
+    "pkg": "tree-sitter-java",
+    "version": "0.23.5",
+    "file": "tree-sitter-java.wasm"
+  },
+  "rust": {
+    "pkg": "tree-sitter-rust",
+    "version": "0.24.0",
+    "file": "tree-sitter-rust.wasm"
+  },
+  "go": {
+    "pkg": "tree-sitter-go",
+    "version": "0.25.0",
+    "file": "tree-sitter-go.wasm"
+  },
+  "javascript": {
+    "pkg": "tree-sitter-javascript",
+    "version": "0.25.0",
+    "file": "tree-sitter-javascript.wasm"
+  },
+  "csharp": {
+    "pkg": "tree-sitter-c-sharp",
+    "version": "0.25.0",
+    "file": "tree-sitter-c_sharp.wasm"
+  },
+  "kotlin": {
+    "pkg": "@tree-sitter-grammars/tree-sitter-kotlin",
+    "version": "1.1.0",
+    "file": "tree-sitter-kotlin.wasm"
+  },
+  "ruby": {
+    "pkg": "tree-sitter-ruby",
+    "version": "0.23.1",
+    "file": "tree-sitter-ruby.wasm"
+  },
+  "php": {
+    "pkg": "tree-sitter-php",
+    "version": "0.24.2",
+    "file": "tree-sitter-php.wasm"
+  },
+  "haskell": {
+    "pkg": "tree-sitter-haskell",
+    "version": "0.23.1",
+    "file": "tree-sitter-haskell.wasm"
+  },
+  "scala": {
+    "pkg": "tree-sitter-scala",
+    "version": "0.24.0",
+    "file": "tree-sitter-scala.wasm"
+  },
+  "ocaml": {
+    "pkg": "tree-sitter-wasm",
+    "version": "2.0.5",
+    "file": "out/ocaml/tree-sitter-ocaml.wasm"
+  },
+  "d": {
+    "pkg": "tree-sitter-wasm",
+    "version": "2.0.5",
+    "file": "out/d/tree-sitter-d.wasm"
+  },
+  "perl": {
+    "pkg": "@cursorless/tree-sitter-wasms",
+    "version": "0.14.0",
+    "file": "out/tree-sitter-perl.wasm"
+  }
+}

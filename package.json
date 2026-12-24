@@ -1,0 +1,40 @@
+{
+  "name": "cf-studio",
+  "version": "0.13.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node tools/fetch-grammars.mjs",
+    "build": "node build.mjs && node build-userscript.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:i18n": "node test/i18n.mjs",
+    "test": "node test/i18n.mjs && node build.mjs && node test/e2e.mjs",
+    "test:cph": "node build.mjs && node test/cph.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@lezer/highlight": "^1.2.5",
+    "katex": "^0.19.1",
+    "web-tree-sitter": "^0.27.3"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/katex": "^0.16.8",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  },
+  "description": "Codeforces enhanced: modern UI, split-screen editor, translation, cph-ng.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DawnMagnet/cf-studio.git"
+  },
+  "private": true
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-userscript/
+# Tree-sitter parsers, downloaded by tools/fetch-grammars.mjs
+vendor/
+# Saved Codeforces pages and screenshots used by the tests (not ours to publish)
+test/fixtures/*.html
+test/shots/
+*.log
+.env

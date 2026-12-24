@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CF Studio 设置</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; width: 340px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 16px; margin: 0 0 12px; }
+  fieldset { border: 1px solid #8884; border-radius: 10px; margin: 0 0 10px; padding: 8px 12px; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; }
+  input:not([type=checkbox]), select { width: 170px; padding: 3px 6px; border-radius: 6px; border: 1px solid #8886; }
+  small { opacity: .65; display: block; }
+  #status { min-height: 1.2em; }
+</style>
+</head>
+<body>
+<h1>CF Studio</h1>
+<form>
+  <fieldset><legend>外观</legend>
+    <label>现代化界面 <input type="checkbox" name="modernUi"></label>
+    <label>主题 <select name="theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+    <label>界面语言 <select name="uiLang"><option value="auto">跟随浏览器</option></select></label>
+    <label>代码字号 <input type="number" name="fontSize" min="11" max="24"></label>
+  </fieldset>
+  <fieldset><legend>做题与加载</legend>
+    <label>进入题目自动打开编辑器 <input type="checkbox" name="autoWorkspace"></label>
+    <label>预加载比赛题目和链接 <input type="checkbox" name="preload"></label>
+  </fieldset>
+  <fieldset><legend>翻译</legend>
+    <label>自动翻译题面 <input type="checkbox" name="autoTranslate"></label>
+    <label>后台预翻译 <input type="checkbox" name="pretranslate"></label>
+    <label>目标语言 <select name="targetLang"></select></label>
+    <label>翻译服务 <select name="provider"><option value="deepl">DeepL（更准）</option><option value="microsoft">微软（免费，快）</option><option value="google">谷歌（免费）</option><option value="openai">OpenAI 兼容接口</option></select></label>
+    <div data-deepl>
+      <label>DeepL Key <input name="deeplKey" type="password" autocomplete="off"></label>
+      <small>在 deepl.com 账号的 API Keys 页面获取，免费版 Key 以 :fx 结尾。只保存在本机。没填时油猴版会在后台标签页打开 DeepL 官网翻译（较慢），扩展版用微软翻译。</small>
+    </div>
+    <div data-openai>
+      <label>接口地址 <input name="openaiBase" type="url"></label>
+      <label>API Key <input name="openaiKey" type="password" autocomplete="off"></label>
+      <label>模型名 <input name="openaiModel"></label>
+      <small>Key 只保存在本机扩展存储中。</small>
+    </div>
+    <small>翻译时题面文字会发送给所选服务。</small>
+  </fieldset>
+  <fieldset><legend>cph-ng（VS Code）</legend>
+    <label>接收 cph-ng 的提交 <input type="checkbox" name="cphListen"></label>
+    <label>收到后自动点提交 <input type="checkbox" name="cphAutoSubmit"></label>
+    <label>端口 <input type="number" name="cphPort" min="1" max="65535"></label>
+    <small data-cph-status></small>
+    <button type="button" data-cph-activate hidden>让 cph-ng 提交到这个浏览器</button>
+    <small>发送题目、接收提交都需要 VS Code 中的 CPH-NG 正在运行。装了 CPH-NG Submit 扩展时，同一时间只有一个会收到提交。</small>
+  </fieldset>
+</form>
+<div id="status" role="status"></div>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,8 +1,19 @@
 import sys
 
-input = sys.stdin.readline
+input = lambda: sys.stdin.readline().strip()
+II = lambda: int(input())
+MI = lambda: input().split()
+LI = lambda: list(MI())
+MII = lambda: map(int, MI())
+LII = lambda: list(map(int, MI()))
+GMI = lambda: (int(x) - 1 for x in MI())
+LGMI = lambda: [int(x) - 1 for x in MI()]
+
+def solve():
+    n = II()
 
 def main():
-    pass
+    solve()
 
-main()
+if __name__ == '__main__':
+    main()
